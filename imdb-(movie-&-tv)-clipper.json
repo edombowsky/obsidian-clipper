@@ -1,0 +1,153 @@
+{
+	"schemaVersion": "0.1.0",
+	"name": "IMDB (Movie & TV)",
+	"behavior": "overwrite",
+	"noteContentFormat": "\n> [!left-accent-bar] \n> `= this.overview`\n\n**Online Rating**: `= this.rating_imdb`\n**Release Year**: `= this.release_year`\n**Actors**: {{\"Comma separated list of the top 10 billed actors in the format 'Actor Name (Character Name)', plain text, no links.\"}}\n\n**Status**: `INPUT[inlineSelect(option(planned),option(watching),option(completed),option(dropped),defaultValue(planned),showcase):status]`\n**Personal Rating**: `INPUT[slider(addLabels, minValue(0), maxValue(7)):rating]` (`$= dv.current().rating` out of 7)\n\n{{\"If this is a TV show with more than one season, output a '## Seasons' header followed by a markdown checklist of every season, one per line, in the format '- [ ] Season 1'. If this is a movie or a single-season show, output nothing at all, not even the header.\"}}\n\n## Notes\n",
+	"properties": [
+		{
+			"name": "categories",
+			"value": "[[Entertainment]]",
+			"type": "multitext"
+		},
+		{
+			"name": "types",
+			"value": "{{meta:property:og:type|split:\\\".\\\"|slice:1,2}}",
+			"type": "text"
+		},
+		{
+			"name": "poster",
+			"value": "{{schema:image}}",
+			"type": "text"
+		},
+		{
+			"name": "banner",
+			"value": "{{schema:image}}",
+			"type": "text"
+		},
+		{
+			"name": "title",
+			"value": "{{schema:name}}",
+			"type": "text"
+		},
+		{
+			"name": "release_date",
+			"value": "{{published}}",
+			"type": "text"
+		},
+		{
+			"name": "release_year",
+			"value": "{{schema:datePublished|split:\\\"-\\\"|slice:0,1}}",
+			"type": "text"
+		},
+		{
+			"name": "rating",
+			"value": "",
+			"type": "number"
+		},
+		{
+			"name": "rating_imdb",
+			"value": "{{schema:aggregateRating.ratingValue}}",
+			"type": "text"
+		},
+		{
+			"name": "media_type",
+			"value": "{{meta:property:og:type}}",
+			"type": "text"
+		},
+		{
+			"name": "director",
+			"value": "{{selector: .ipc-metadata-list__item--align-end:nth-child(1) .baseAlt .ipc-metadata-list-item__list-content-item--link | unique }}",
+			"type": "multitext"
+		},
+		{
+			"name": "genres",
+			"value": "{{selector: .ipc-chip--on-baseAlt}}",
+			"type": "multitext"
+		},
+		{
+			"name": "overview",
+			"value": "{{schema:description}}",
+			"type": "text"
+		},
+		{
+			"name": "cast",
+			"value": "{{\\\"Comma separated list of the top 10 billed actors in the format 'Actor Name (Character Name)', plain text, no links.\\\"}}",
+			"type": "multitext"
+		},
+		{
+			"name": "duration",
+			"value": "{{selector: .ipc-page-section h1 ~ .ipc-inline-list  li:last-child | trim}}",
+			"type": "text"
+		},
+		{
+			"name": "last_watched",
+			"value": "",
+			"type": "date"
+		},
+		{
+			"name": "url_imdb",
+			"value": "{{url}}",
+			"type": "text"
+		},
+		{
+			"name": "id_imdb",
+			"value": "{{url | split:\\\"/\\\" | nth:5 | first}}",
+			"type": "text"
+		},
+		{
+			"name": "origin_country",
+			"value": "{{selector: [data-testid=\\\"Details\\\"] .ipc-metadata-list-item--link+ .ipc-metadata-list__item--align-end .ipc-btn--not-interactable+ .ipc-metadata-list-item__content-container .ipc-metadata-list-item__list-content-item--link}}",
+			"type": "multitext"
+		},
+		{
+			"name": "studio",
+			"value": "{{selector: div[data-testid=\\\"title-details-section\\\"] li:nth-last-child(2) ul a}}",
+			"type": "multitext"
+		},
+		{
+			"name": "status",
+			"value": "planned",
+			"type": "multitext"
+		},
+		{
+			"name": "obsidianUIMode",
+			"value": "preview",
+			"type": "text"
+		},
+		{
+			"name": "seasons",
+			"value": "{{\\\"Return the total number of seasons as digits only. If this page is a movie, return 0.\\\"|replace:\\\"[^0-9]\\\":\\\"\\\"}}",
+			"type": "text"
+		},
+		{
+			"name": "episodes",
+			"value": "{{\\\"Return the total number of episodes across all seasons as digits only. If this page is a movie, return 0.\\\"|replace:\\\"[^0-9]\\\":\\\"\\\"}}",
+			"type": "text"
+		},
+		{
+			"name": "revenue",
+			"value": "{{\\\"Return the revenue in US dollars formatted with a dollar sign and thousands separators, for example $10,000,000. If this is a TV show, or the revenue is not listed or is $0, leave empty.\\\"}}",
+			"type": "text"
+		},
+		{
+			"name": "budget",
+			"value": "{{\\\"Return the budget in US dollars formatted with a dollar sign and thousands separators, for example $10,000,000. If this is a TV show, or the budget is not listed or is $0, leave empty.\\\"}}",
+			"type": "text"
+		},
+		{
+			"name": "original_language",
+			"value": "{{selector: [data-testid=\\\"title-details-languages\\\"] a | first}}",
+			"type": "text"
+		},
+		{
+			"name": "created",
+			"value": "{{date|date:\\\"YYYY-MM-DDTHH:mm:ss.SSSZ\\\"}}",
+			"type": "date"
+		}
+	],
+	"triggers": [
+		"https://www.imdb.com/title/"
+	],
+	"noteNameFormat": "{{schema:name}}",
+	"path": "30 Sources/Movies"
+}

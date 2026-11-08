@@ -1,0 +1,154 @@
+{
+	"schemaVersion": "0.1.0",
+	"name": "TMDB (Movie & TV)",
+	"behavior": "overwrite",
+	"noteContentFormat": "\n> [!left-accent-bar] \n> `= this.overview`\n\n**Online Rating**: `= this.rating_tmdb`\n**Release Year**: `= this.release_year`\n**Actors**: {{\"comma separated list of the top 10 billed actors in the format 'Actor Name (Character Name)', plain text, no links\"}}\n\n**Status**: `INPUT[inlineSelect(option(planned),option(watching),option(completed),option(dropped),defaultValue(planned),showcase):status]`\n**Personal Rating**: `INPUT[slider(addLabels, minValue(0), maxValue(7)):rating]` (`$= dv.current().rating` out of 7)\n\n{{\"If this is a TV show with more than one season, output a '## Seasons' header followed by a markdown checklist of every season with its episode count, one per line, in the format '- [ ] Season 1 (10 episodes)'. If this is a movie or a single-season show, output nothing at all, not even the header.\"}}\n\n## Notes\n\n",
+	"properties": [
+		{
+			"name": "categories",
+			"value": "[[Entertainment]]",
+			"type": "multitext"
+		},
+		{
+			"name": "types",
+			"value": "{{url|split:\\\"/\\\"|nth:4|first}}",
+			"type": "text"
+		},
+		{
+			"name": "poster",
+			"value": "{{meta:property:og:image}}",
+			"type": "text"
+		},
+		{
+			"name": "banner",
+			"value": "{{meta:property:og:image}}",
+			"type": "text"
+		},
+		{
+			"name": "title",
+			"value": "{{selector:section.header .title h2 a|trim}}",
+			"type": "text"
+		},
+		{
+			"name": "release_date",
+			"value": "{{\\\"Return the release date (first air date for TV) in YYYY-MM-DD format only.\\\"}}",
+			"type": "text"
+		},
+		{
+			"name": "release_year",
+			"value": "{{selector:.release_date|replace:\\\"[()]\\\":\\\"\\\"|trim}}",
+			"type": "text"
+		},
+		{
+			"name": "rating",
+			"value": "",
+			"type": "number"
+		},
+		{
+			"name": "rating_tmdb",
+			"value": "{{selector:.user_score_chart?data-percent|calc:\\\"/10\\\"|round:1}}",
+			"type": "text"
+		},
+		{
+			"name": "media_type",
+			"value": "{{url|split:\\\"/\\\"|nth:4|first}}",
+			"type": "text"
+		},
+		{
+			"name": "director",
+			"value": "{{\\\"Comma separated list of the director(s) for a movie, or the creator(s) for a TV show, each formatted as an Obsidian wikilink like [[Name]].\\\"}}",
+			"type": "multitext"
+		},
+		{
+			"name": "genres",
+			"value": "{{selector:.genres a|wikilink}}",
+			"type": "multitext"
+		},
+		{
+			"name": "overview",
+			"value": "{{selector:.overview p|trim}}",
+			"type": "text"
+		},
+		{
+			"name": "cast",
+			"value": "{{\\\"Comma separated list of the top 10 billed actors in the format 'Actor Name (Character Name)', plain text, no links.\\\"}}",
+			"type": "multitext"
+		},
+		{
+			"name": "duration",
+			"value": "{{selector:.runtime|trim}}",
+			"type": "text"
+		},
+		{
+			"name": "last_watched",
+			"value": "",
+			"type": "date"
+		},
+		{
+			"name": "url_tmdb",
+			"value": "{{url}}",
+			"type": "text"
+		},
+		{
+			"name": "id_tmdb",
+			"value": "{{url|split:\\\"/\\\"|nth:5|first|split:\\\"-\\\"|first}}",
+			"type": "text"
+		},
+		{
+			"name": "origin_country",
+			"value": "{{\\\"Comma separated list of the origin country or countries of this title, names only. Leave empty if not found.\\\"}}",
+			"type": "multitext"
+		},
+		{
+			"name": "studio",
+			"value": "{{\\\"Comma separated list of production companies or studios, each as an Obsidian wikilink like [[Name]]. Leave empty if not found.\\\"}}",
+			"type": "multitext"
+		},
+		{
+			"name": "status",
+			"value": "planned",
+			"type": "multitext"
+		},
+		{
+			"name": "obsidianUIMode",
+			"value": "preview",
+			"type": "text"
+		},
+		{
+			"name": "seasons",
+			"value": "{{\\\"Return the total number of seasons as digits only. If this page is a movie, return 0.\\\"|replace:\\\"[^0-9]\\\":\\\"\\\"}}",
+			"type": "text"
+		},
+		{
+			"name": "episodes",
+			"value": "{{\\\"Return the total number of episodes across all seasons as digits only. If this page is a movie, return 0.\\\"|replace:\\\"[^0-9]\\\":\\\"\\\"}}",
+			"type": "text"
+		},
+		{
+			"name": "original_language",
+			"value": "{{\\\"Return the original language of this title as its English name only, for example English or Korean. Leave empty if not found.\\\"}}",
+			"type": "text"
+		},
+		{
+			"name": "budget",
+			"value": "{{\\\"Return the budget in US dollars as digits only, no symbols, commas or decimals. If this is a TV show or the budget is not listed or is $0, leave empty.\\\"|replace:\\\"[^0-9]\\\":\\\"\\\"}}",
+			"type": "text"
+		},
+		{
+			"name": "revenue",
+			"value": "{{\\\"Return the revenue in US dollars as digits only, no symbols, commas or decimals. If this is a TV show or the revenue is not listed or is $0, leave empty.\\\"|replace:\\\"[^0-9]\\\":\\\"\\\"}}",
+			"type": "text"
+		},
+		{
+			"name": "created",
+			"value": "{{date|date:\\\"YYYY-MM-DDTHH:mm:ss.SSSZ\\\"}}",
+			"type": "date"
+		}
+	],
+	"triggers": [
+		"https://www.themoviedb.org/movie/",
+		"https://www.themoviedb.org/tv/"
+	],
+	"noteNameFormat": "{{selector:section.header .title h2 a|trim}}",
+	"path": "30 Sources/Movies"
+}

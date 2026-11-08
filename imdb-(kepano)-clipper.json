@@ -1,0 +1,138 @@
+{
+	"schemaVersion": "0.1.0",
+	"name": "IMDB (kepano)",
+	"behavior": "overwrite",
+	"noteContentFormat": "> [!left-accent-bar] \n> `= this.overview`\n\n**Online Rating**: `= this.rating_imdb`\n**Release Year**: `= this.release_year`\n**Actors**: {{\"comma separated list of the top 10 billed actors, names only, no links\"}}\n\n**Status**: `INPUT[inlineSelect(option(planned),option(watching),option(completed),option(dropped),defaultValue(planned),showcase):status]`\n**Personal Rating**: `INPUT[slider(addLabels, minValue(0), maxValue(7)):rating]` (`$= dv.current().rating` out of 7)\n\n{{\"if the show has more than one season, output a '## Seasons' header followed by a markdown checklist of every season with its episode count, one per line, in the format '- [ ] Season 1 (10 episodes)'. If the show has only one season, output nothing at all, not even the header.\"}}\n\n\n## Notes",
+	"properties": [
+		{
+			"name": "categories",
+			"value": "[[Entertainment]]",
+			"type": "multitext"
+		},
+		{
+			"name": "types",
+			"value": "{{meta:property:og:type|split:\\\".\\\"|slice:1,2}}",
+			"type": "text"
+		},
+		{
+			"name": "poster",
+			"value": "{{schema:image}}",
+			"type": "text"
+		},
+		{
+			"name": "banner",
+			"value": "{{schema:image}}",
+			"type": "text"
+		},
+		{
+			"name": "title",
+			"value": "{{schema:name}}",
+			"type": "text"
+		},
+		{
+			"name": "release_date",
+			"value": "{{published}}",
+			"type": "text"
+		},
+		{
+			"name": "release_year",
+			"value": "{{schema:datePublished|split:\\\"-\\\"|slice:0,1}}",
+			"type": "text"
+		},
+		{
+			"name": "rating",
+			"value": "",
+			"type": "number"
+		},
+		{
+			"name": "rating_imdb",
+			"value": "{{schema:aggregateRating.ratingValue}}",
+			"type": "text"
+		},
+		{
+			"name": "media_type",
+			"value": "{{meta:property:og:type}}",
+			"type": "text"
+		},
+		{
+			"name": "director",
+			"value": "{{selector: .ipc-metadata-list__item--align-end:nth-child(1) .baseAlt .ipc-metadata-list-item__list-content-item--link | unique | wikilink}}",
+			"type": "multitext"
+		},
+		{
+			"name": "genres",
+			"value": "{{selector: .ipc-chip--on-baseAlt | wikilink}}",
+			"type": "multitext"
+		},
+		{
+			"name": "overview",
+			"value": "{{schema:description}}",
+			"type": "text"
+		},
+		{
+			"name": "cast",
+			"value": "{{selector: .ipc-metadata-list--baseAlt .ipc-metadata-list-item__content-container a | unique | wikilink}}",
+			"type": "multitext"
+		},
+		{
+			"name": "duration",
+			"value": "{{selector: .ipc-page-section h1 ~ .ipc-inline-list  li:last-child | trim}}",
+			"type": "text"
+		},
+		{
+			"name": "last_watched",
+			"value": "",
+			"type": "date"
+		},
+		{
+			"name": "url_imdb",
+			"value": "{{url}}",
+			"type": "text"
+		},
+		{
+			"name": "id_imdb",
+			"value": "{{url | split:\\\"/\\\" | nth:5 | first}}",
+			"type": "text"
+		},
+		{
+			"name": "origin_country",
+			"value": "{{selector: [data-testid=\\\"Details\\\"] .ipc-metadata-list-item--link+ .ipc-metadata-list__item--align-end .ipc-btn--not-interactable+ .ipc-metadata-list-item__content-container .ipc-metadata-list-item__list-content-item--link}}",
+			"type": "multitext"
+		},
+		{
+			"name": "studio",
+			"value": "{{selector: div[data-testid=\\\"title-details-section\\\"] li:nth-last-child(2) ul a | wikilink}}",
+			"type": "multitext"
+		},
+		{
+			"name": "created",
+			"value": "{{date|date:\\\"YYYY-MM-DD\\\"}}",
+			"type": "date"
+		},
+		{
+			"name": "status",
+			"value": "planned",
+			"type": "multitext"
+		},
+		{
+			"name": "obsidianUIMode",
+			"value": "preview",
+			"type": "text"
+		},
+		{
+			"name": "seasons",
+			"value": "{{\\\\\"total number of seasons, number only\\\\\"}}\\\", \\\"type\\\": \\\"number\\\" }",
+			"type": "text"
+		},
+		{
+			"name": "episodes",
+			"value": "{{\\\\\"total number of episodes across all seasons, number only\\\\\"}}\\\", \\\"type\\\": \\\"number\\\" }",
+			"type": "text"
+		}
+	],
+	"triggers": [
+		"https://www.imdb.com/title/"
+	],
+	"noteNameFormat": "{{schema:name}}",
+	"path": "30 Sources/Movies"
+}
