@@ -43,6 +43,11 @@
 			"name": "obsidianUIMode",
 			"value": "preview",
 			"type": "text"
+		},
+		{
+			"name": "current_view",
+			"value": "reading",
+			"type": "text"
 		}
 	],
 	"triggers": [

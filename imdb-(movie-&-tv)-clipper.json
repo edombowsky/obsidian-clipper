@@ -115,6 +115,11 @@
 			"type": "text"
 		},
 		{
+			"name": "current_view",
+			"value": "reading",
+			"type": "text"
+		},
+		{
 			"name": "seasons",
 			"value": "{{\\\"Return the total number of seasons as digits only. If this page is a movie, return 0.\\\"|replace:\\\"[^0-9]\\\":\\\"\\\"}}",
 			"type": "text"
